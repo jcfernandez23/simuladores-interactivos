@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simuladores Interactivos | Lógica Matemática</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <main class="dashboard-container">
+        <header class="main-header">
+            <h1>Simuladores Interactivos</h1>
+            <p>Resolución de problemas matemáticos con JavaScript, CSS y HTML5</p>
+        </header>
+
+        <section class="simulator-card">
+            <header class="card-header">
+                <div>
+                    <h2>Ley de enfriamiento</h2>
+                    <p class="card-subtitle">
+                        Calcula la temperatura final de un objeto en un entorno con temperatura constante.
+                    </p>
+                </div>
+                <span class="badge">Física</span>
+            </header>
+
+            <p class="formula-display">
+                T = T<sub>s</sub> + (T<sub>0</sub> - T<sub>s</sub>) · e<sup>-k · t</sup>
+            </p>
+
+            <form id="form-calor" class="formulario">
+                <div class="input-field">
+                    <label for="t0">Temperatura inicial (T<sub>0</sub>)</label>
+                    <input type="number" id="t0" value="120" step="any" required>
+                </div>
+
+                <div class="input-field">
+                    <label for="ts">Temperatura del entorno (T<sub>s</sub>)</label>
+                    <input type="number" id="ts" value="38" step="any" required>
+                </div>
+
+                <div class="input-field">
+                    <label for="k">Constante de enfriamiento (k)</label>
+                    <input type="number" id="k" value="0.45" step="any" min="0" required>
+                </div>
+
+                <div class="input-field">
+                    <label for="t">Tiempo transcurrido (t) en horas</label>
+                    <input type="number" id="t" value="3" step="any" min="0" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Calcular temperatura</button>
+            </form>
+
+            <div id="wrapper-resultado-calor" class="result-container hidden" aria-live="polite"></div>
+        </section>
+
+        <section class="simulator-card">
+            <header class="card-header">
+                <div>
+                    <h2>Combinaciones para sorteo</h2>
+                    <p class="card-subtitle">
+                        Determina cuántas combinaciones posibles existen al seleccionar elementos de dos grupos.
+                    </p>
+                </div>
+                <span class="badge badge-alt">Probabilidad</span>
+            </header>
+
+            <p class="formula-display">
+                C(n, r) = n! / (r! · (n - r)!)
+            </p>
+
+            <form id="form-combinaciones" class="formulario">
+                <fieldset class="group-fieldset">
+                    <legend>Grupo 1</legend>
+
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="n1">Total de elementos (n<sub>1</sub>)</label>
+                            <input type="number" id="n1" value="59" min="0" step="1" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="r1">Elementos a elegir (r<sub>1</sub>)</label>
+                            <input type="number" id="r1" value="5" min="0" step="1" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="group-fieldset">
+                    <legend>Grupo 2</legend>
+
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="n2">Total de elementos (n<sub>2</sub>)</label>
+                            <input type="number" id="n2" value="35" min="0" step="1" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="r2">Elementos a elegir (r<sub>2</sub>)</label>
+                            <input type="number" id="r2" value="1" min="0" step="1" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-submit">Calcular combinaciones</button>
+            </form>
+
+            <div id="wrapper-resultado-comb" class="result-container hidden" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>Desafío técnico desarrollado con HTML5 semántico, CSS3 y JavaScript puro.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
